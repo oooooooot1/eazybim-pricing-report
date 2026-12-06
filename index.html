@@ -136,6 +136,9 @@ tbody tr:hover td{background:rgba(255,255,255,.03)}
 tbody tr:hover td:first-child{background:#2d3b4f;color:var(--gold)}
 td.txt{text-align:right;min-width:300px;color:var(--text);line-height:1.7}
 td.num{font-weight:800;white-space:nowrap;font-size:15.5px}
+.price{cursor:pointer;border-bottom:1px dashed rgba(251,191,36,.45);padding:2px 4px;border-radius:6px;transition:background .15s}
+.price:hover,.price:focus-visible{background:rgba(251,191,36,.12);outline:none}
+.pin{width:7.5em;font:inherit;font-weight:800;color:var(--text,#f8fafc);background:rgba(15,23,42,.9);border:1px solid var(--gold);border-radius:8px;padding:4px 8px;text-align:center}
 td.gold{color:var(--gold)}
 tr.star td{background:rgba(251,191,36,.06)}
 tr.star td:first-child{color:var(--gold)}
@@ -195,10 +198,10 @@ tr.star td:first-child{color:var(--gold)}
   <div class="audit-stats s6">
     <div class="audit-stat"><strong>499 ﷼</strong><span>المشروع الكامل «بيتي»، شامل الضريبة</span></div>
     <div class="audit-stat"><strong>286 ﷼</strong><span>المخططات والكميات PDF، شامل الضريبة</span></div>
-    <div class="audit-stat"><strong>200 ﷼</strong><span>المشروع من رصيد 30 للموثّقين، قبل الضريبة</span></div>
+    <div class="audit-stat"><strong>20 ﷼</strong><span>المقاول يدفع على كل عرض سعر يقدّمه، قبل الضريبة</span></div>
     <div class="audit-stat"><strong>2.5 ضعف</strong><span>دخل أكثر من الاشتراك لنفس عدد المكاتب</span></div>
     <div class="audit-stat"><strong style="color:var(--red)">9 من 35</strong><span>ثغرة خطيرة لازم تنحل قبل أول ريال</span></div>
-    <div class="audit-stat"><strong>~108 ألف ﷼</strong><span>دخل أول 6 أشهر في السيناريو الأرجح</span></div>
+    <div class="audit-stat"><strong>~114 ألف ﷼</strong><span>دخل أول 6 أشهر في السيناريو الأرجح</span></div>
   </div>
   <div class="dashboard-grid">
     <div class="glass-panel">
@@ -208,7 +211,7 @@ tr.star td:first-child{color:var(--gold)}
         <li><b>سعر واحد للكل:</b> مالك أو مكتب أو مقاول، والخصم بس للموثّقين اللي يشترون رصيد.</li>
         <li><b>أرخص من البديل:</b> 2,988 ﷼ بالسنة لمكتب يفتح مشروع بالشهر، مقابل 12,907 للبرامج اللي نعوّضها.</li>
         <li><b>الحماية:</b> النموذج يعتمد على أقفال في السيرفر، و9 ثغرات خطيرة لازم تنسكّر قبل تفعيل الدفع.</li>
-        <li><b>أول 6 أشهر:</b> بطيئة. الأرجح حول 42 ألف ﷼ بالشهر السادس، وأهم رقم: هل المكاتب ترجع تدفع مرة ثانية.</li>
+        <li><b>أول 6 أشهر:</b> بطيئة. الأرجح حول 45 ألف ﷼ بالشهر السادس، وأهم رقم: هل المكاتب ترجع تدفع مرة ثانية.</li>
       </ol>
     </div>
     <div class="glass-panel">
@@ -241,7 +244,7 @@ tr.star td:first-child{color:var(--gold)}
       <tbody id="ptbody"></tbody>
     </table>
   </div>
-  <p class="muted" style="margin:-12px 0 24px">الموثّقين: سجل تجاري، أو عضوية الهيئة السعودية للمهندسين، أو تصنيف مقاول. الأسعار للعموم تنعرض شاملة الضريبة. 5 عروض مقاولين لكل مشروع، والإضافي 5 طلبات بـ49 ﷼.</p>
+  <p class="muted" style="margin:-12px 0 24px">✏️ اضغط على أي سعر وعدّله، والثاني يتحسب بالضريبة 15%. الموثّقين: سجل تجاري، أو عضوية الهيئة السعودية للمهندسين، أو تصنيف مقاول. الأسعار للعموم تنعرض شاملة الضريبة. 5 عروض مقاولين لكل مشروع، والإضافي 5 طلبات بـ49 ﷼.</p>
 
   <div class="dashboard-grid even">
     <div class="glass-panel">
@@ -263,7 +266,7 @@ tr.star td:first-child{color:var(--gold)}
       <h3>💰 الدخل لنفس 100 مكتب بالشهر</h3>
       <div id="inc"></div>
       <p class="muted">مثال: كل مكتب يفتح 3 مشاريع بالشهر من رصيد الـ10 (249 ﷼ للمشروع).</p>
-      <div class="chips" style="margin-top:12px"><span class="plan-chip custom">كل مشروع يدفع</span><span class="plan-chip custom">الكبير يدفع أكثر</span><span class="plan-chip custom">الرصيد فلوس قبل الشغل</span><span class="plan-chip custom">عروض المقاولين لاحقًا</span><span class="plan-chip custom">بيانات أسعار السوق</span></div>
+      <div class="chips" style="margin-top:12px"><span class="plan-chip custom">كل مشروع يدفع</span><span class="plan-chip custom">الكبير يدفع أكثر</span><span class="plan-chip custom">الرصيد فلوس قبل الشغل</span><span class="plan-chip custom">رسوم عروض المقاولين</span><span class="plan-chip custom">بيانات أسعار السوق</span></div>
     </div>
   </div>
 
@@ -364,9 +367,9 @@ tr.star td:first-child{color:var(--gold)}
     <ol class="num">
       <li><b>افحصوا الكميات قبل أول ريال:</b> 10 مشاريع حقيقية مقابل حصر مكتب. لو الفرق أكثر من 5%، أجّلوا الدفع وصلّحوا.</li>
       <li><b>أول 90 يوم للمكاتب الصغيرة في الرياض:</b> هم اللي يرجعون ويدفعون كل شهر.</li>
-      <li><b>بيعوا رصيد المؤسسين بدري:</b> 30 مكتب × رصيد 30 = حول 180 ألف ﷼ كاش مقدّم.</li>
+      <li><b>بيعوا رصيد المؤسسين بدري:</b> 50 مكتب × رصيد 10 بسعر المؤسسين = حول 100 ألف ﷼ كاش مقدّم.</li>
       <li><b>أول مشروع يخلص في 30 دقيقة:</b> جلسة تعريفية لكل مكتب جديد، أو فيديو قصير داخل المنصة.</li>
-      <li><b>المقاولين قبل الملاك:</b> سجّلوا 50–100 مقاول قبل فتح الأفراد، عشان أول طلب عروض يلقى ردود.</li>
+      <li><b>المقاولين قبل الملاك:</b> سجّلوا 50–100 مقاول قبل فتح الأفراد، عشان أول طلب عروض يلقى ردود، وأول 3 عروض لهم مجانًا.</li>
       <li><b>التوقيت:</b> رمضان تقريبًا 8 فبراير – 9 مارس 2027، والأضحى تقريبًا 16 مايو، والصيف من يونيو. الدفعة الكبيرة بعد عيد الفطر.</li>
       <li><b>المصاريف على قد الواقعي:</b> منصات البرامج عادة تاخذ سنة لسنتين لين تتعادل.</li>
     </ol>
@@ -376,7 +379,7 @@ tr.star td:first-child{color:var(--gold)}
 <!-- ==================== سيناريو 6 أشهر ==================== -->
 <div class="tab-content" id="tab-scen">
   <div class="audit-stats s4" id="scStats"></div>
-  <div class="audit-warning">ما عندنا لسه أرقام زوار ولا تحويل حقيقية، فكل الأرقام <b>افتراضات</b> مبنية على منطق السوق. الشهر 1 تجربة مجانية، والدفع من الشهر 2، والأفراد من الشهر 3. تتحدّث أول ما يجي أول شهر من البيانات.</div>
+  <div class="audit-warning">ما عندنا لسه أرقام زوار ولا تحويل حقيقية، فكل الأرقام <b>افتراضات</b> مبنية على منطق السوق. الشهر 1 تجربة مجانية، والدفع من الشهر 2، والأفراد من الشهر 3. رسوم عروض المقاولين مو محسوبة (زيادة فوقها). تتحدّث أول ما يجي أول شهر من البيانات.</div>
   <div class="glass-panel">
     <h3>📈 الدخل الشهري قبل الضريبة (﷼)</h3>
     <div class="fig"><svg id="chart" direction="ltr" role="img" aria-label="الدخل الشهري للسيناريوهات الثلاثة"></svg></div>
@@ -466,7 +469,7 @@ const TABS={home:'الرئيسية',pricing:'التسعير',market:'السوق'
 const show=t=>{if(!TABS[t])t='home';document.querySelectorAll('.tab-btn').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('.tab-content').forEach(c=>c.classList.toggle('active',c.id==='tab-'+t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)};
 document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);scrollTo({top:0,behavior:'smooth'})}));
 
-const NAV=[['pricing','التسعير','النموذج، جدول الأسعار، قاعدة المساحة، الدخل، وكيف يوصل العميل للدفع'],['market','السوق','تكلفتنا بالسنة مقابل 9 منافسين والبرامج اللي نعوّضها'],['gaps','الثغرات','35 ثغرة بمثالها وحلها ومين يسويها، مع بحث وفلترة'],['advice','رأي المستشار','وش يقوّي التسعير، ووش يقلق، وجاهزية المنصة، و7 نصايح'],['scen','سيناريو 6 أشهر','3 سيناريوهات بالأرقام، شهر بشهر، علامات، وحاسبة تعادل'],['dec','القرارات','14 قرار مطلوب من الإدارة']];
+const NAV=[['pricing','التسعير','النموذج، جدول الأسعار، قاعدة المساحة، الدخل، وكيف يوصل العميل للدفع'],['market','السوق','تكلفتنا بالسنة مقابل 9 منافسين والبرامج اللي نعوّضها'],['gaps','الثغرات','35 ثغرة بمثالها وحلها ومين يسويها، مع بحث وفلترة'],['advice','رأي المستشار','وش يقوّي التسعير، ووش يقلق، وجاهزية المنصة، و7 نصايح'],['scen','سيناريو 6 أشهر','3 سيناريوهات بالأرقام، شهر بشهر، علامات، وحاسبة تعادل'],['dec','القرارات','15 قرار مطلوب من الإدارة']];
 $('nav').innerHTML=NAV.map(([k,t,d])=>`<button type="button" class="competitor-card go" data-go="${k}"><div class="comp-header"><span class="comp-name">${t}</span><span class="comp-country">افتح ←</span></div><div class="comp-features">${d}</div></button>`).join('');
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(b.dataset.go);scrollTo({top:0,behavior:'smooth'})}});
 
@@ -500,11 +503,11 @@ const L=[
 ['F3','free','m','رابط مشاركة من المجاني','لو المشاركة مفتوحة في المجاني، العميل يشوف التصميم ويوافق، والمكتب ما دفع.','أي رابط خارجي أو جولة للعميل مدفوع.','المطورين','قبل'],
 ['F4','free','l','الأرشفة تتجاوز حد المشروع المجاني','يأرشف ويرجّع، ويشتغل على 10 مشاريع وهو مجاني.','المؤرشف ما يتعدّل إلا لما ياخذ مكان المشروع المجاني.','المطورين','قبل'],
 ['F5','free','l','العرض في اجتماع','المكتب يعرض المجسّم 3D المجاني لعميله في اجتماع.','نقبله: العلامة المائية تسوّق لنا، وأي ملف أو رابط يحتاج فتح.','—','—'],
-['C1','credit','m','مكتب يبيع رصيده','يشتري 30 مشروع بـ200 ويفتح لملاك بـ300، فينزل سعرنا للأفراد.','قرار: نقبله ونسميه «شريك» لأنه يجيب مشاريع، أو نمنع تحويل الرصيد وتطلع بيانات المكتب على المخرجات.','الإدارة','قبل'],
+['C1','credit','m','مكتب يبيع رصيده','يشتري رصيد 10 بـ249 للمشروع ويفتح لملاك بـ350، فينزل سعرنا للأفراد.','قرار: نقبله ونسميه «شريك» لأنه يجيب مشاريع، أو نمنع تحويل الرصيد وتطلع بيانات المكتب على المخرجات.','الإدارة','قبل'],
 ['C2','credit','m','توثيق مزوّر','صورة سجل تجاري أو عضوية مزوّرة عشان سعر الرصيد.','تحقّق آلي من السجل التجاري ومن عضوية الهيئة السعودية للمهندسين.','المطورين','قبل'],
 ['C3','credit','m','زيادة المساحة بالرصيد','مشروع 2,000 م² مفتوح برصيد: الزيادة كيف تندفع؟','تنخصم من الرصيد (كل 450 م² = نص رصيد مثلًا) أو تندفع كاش. لازم قاعدة وحدة.','الإدارة','قبل'],
 ['C4','credit','l','مشاركة حساب المكتب','5 مهندسين على حساب واحد.','ما يضر، لأن الدفع على المشروع مو على المستخدم. هذي ميزة النموذج.','—','—'],
-['M1','mkt','m','يتفقون برّا المنصة','المالك والمقاول يتقابلون عندنا ويكملون بالواتساب.','الحين ما نخسر لأن المقاول مجاني. بس قبل أي عمولة، المتابعة والتوثيق داخل المنصة لازم يكون لها قيمة.','الإدارة','بعد'],
+['M1','mkt','m','يتفقون برّا المنصة','المالك والمقاول يتقابلون عندنا ويكملون بالواتساب.','رسوم العرض تندفع قبل التواصل، فما نخسرها. بس قبل أي عمولة على العقد، المتابعة والتوثيق داخل المنصة لازم يكون لها قيمة.','الإدارة','بعد'],
 ['M2','mkt','m','عروض وهمية','مقاولين غير مصنّفين أو عروض غير جادة.','التحقق من تصنيف المقاول، وتقييم بعد كل مشروع.','المطورين','بعد'],
 ['M3','mkt','l','مقاول يتجسس على الأسعار','يسجّل كمالك عشان يشوف أسعار منافسيه.','يكلّفه 499 و5 طلبات بس. مقبول.','—','—'],
 ['P1','price','h','السعر مرة شامل ومرة بدون','«المشروع الكامل» 434 في مكان و499 في مكان، و«المخططات والكميات» 249 أو 286. العميل يحس إن السعر تغيّر.','كل الأسعار للعموم تنعرض شاملة الضريبة: 286 و499. ويراجعها المحاسب.','الإدارة + القانوني','قبل'],
@@ -541,9 +544,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('ac
 
 /* ---------- السيناريوهات ---------- */
 const S={
- bad:{name:'متشائم',col:'#ef4444',p:'35%',off:[0,5,6,9,11,12],ppo:[0,1,1,1,1,1],op:230,own:[0,0,3,5,6,8],ow:400},
- mid:{name:'واقعي',col:'#fbbf24',p:'50%',off:[0,12,18,30,45,60],ppo:[0,1.5,1.2,2,2,2.2],op:230,own:[0,0,10,20,25,30],ow:400},
- good:{name:'متفائل',col:'#10b981',p:'15%',off:[0,30,45,80,120,160],ppo:[0,2,1.8,2.5,2.8,3],op:225,own:[0,0,30,60,90,120],ow:400}
+ bad:{name:'متشائم',col:'#ef4444',p:'35%',off:[0,5,6,9,11,12],ppo:[0,1,1,1,1,1],op:250,own:[0,0,3,5,6,8],ow:400},
+ mid:{name:'واقعي',col:'#fbbf24',p:'50%',off:[0,12,18,30,45,60],ppo:[0,1.5,1.2,2,2,2.2],op:250,own:[0,0,10,20,25,30],ow:400},
+ good:{name:'متفائل',col:'#10b981',p:'15%',off:[0,30,45,80,120,160],ppo:[0,2,1.8,2.5,2.8,3],op:250,own:[0,0,30,60,90,120],ow:400}
 };
 for(const k in S){const s=S[k];s.rev=s.off.map((o,i)=>o*s.ppo[i]*s.op+s.own[i]*s.ow);s.total=s.rev.reduce((a,b)=>a+b,0)}
 const K=['bad','mid','good'];
@@ -557,7 +560,7 @@ const ST=[
  ['الشهر 3','فبراير – مارس','رمضان والعيد: الشهر الأضعف. ينفتح للأفراد، والمقاولين قليلين فالعروض بطيئة. هنا ناس يقولون «فشلنا». لا ننزّل الأسعار، نصلّح التجربة.'],
  ['الشهر 4','مارس – أبريل','بعد العيد السوق يرجع، والدفعة التسويقية الكبيرة هنا. المكاتب اللي دفعت ترجع بمشروع ثاني: أهم رقم في الدراسة. تبدأ التوصيات من مكتب لمكتب.'],
  ['الشهر 5','أبريل – مايو','حول 45 مكتب يدفع، والنشيطين يطلبون باقة سنوية فلازم تكون جاهزة. عيد الأضحى تقريبًا 16 مايو يهدّي آخر الشهر.'],
- ['الشهر 6','مايو – يونيو','الدخل حول 42 ألف ﷼ بالشهر: ما يغطي فريق كامل، بس يثبت إن النموذج يشتغل. قرار الشهر 6: تمويل للتوسع، أو تركيز على المكاتب الصغيرة للفلل.']
+ ['الشهر 6','مايو – يونيو','الدخل حول 45 ألف ﷼ بالشهر: ما يغطي فريق كامل، بس يثبت إن النموذج يشتغل. قرار الشهر 6: تمويل للتوسع، أو تركيز على المكاتب الصغيرة للفلل.']
 ];
 $('story').innerHTML=ST.map(([a,b,c],i)=>`<div class="competitor-card"><div class="comp-header"><span class="comp-name">${a}</span><span class="comp-country">${b}</span></div><div class="comp-features">${c}</div><div class="comp-price"><span>دخل الشهر (واقعي)</span><span>${fmt(S.mid.rev[i])} ﷼</span></div></div>`).join('');
 
@@ -582,11 +585,12 @@ $('cost').addEventListener('input',calc);$('avg').addEventListener('input',calc)
 const D=[
  ['التسعير',[
   ['النموذج','«التصميم مجاني والإخراج مدفوع»، بالمشروع، بدل الباقات الشهرية'],
-  ['جدول الأسعار وقاعدة المساحة','286 و499 شامل الضريبة، ورصيد 2,490 و5,990 للموثّقين. لين 1,200 م²، بعدها 180 ﷼ لكل 450 م²'],
+  ['جدول الأسعار وقاعدة المساحة','286 و499 شامل الضريبة، ورصيد 10 مشاريع بـ2,490 للموثّقين. لين 1,200 م²، بعدها 180 ﷼ لكل 450 م²'],
   ['عرض الأسعار للعموم','كلها شاملة الضريبة (286 و499)'],
   ['«المخططات والكميات» PDF فقط','نخليها ونراقب كم مالك يرقّي للكامل. البدائل: نرفع سعرها، أو للموثّقين بس'],
   ['باقة سنوية للمكاتب الكبيرة','بلا حد، تقريبًا 12,000 ﷼ (اقتراح)، جاهزة حول الشهر الرابع'],
-  ['مزايا أول 500','أول 3 مشاريع مجانًا + رصيد الـ30 بسعر المؤسسين 4,990 ﷼']]],
+  ['رسوم عروض المقاولين','يتصفّح الطلبات مجانًا، و20 ﷼ لكل عرض يقدّمه (23 شامل الضريبة)، وأول 3 عروض مجانًا للموثّق، وأقصى 5 عروض لكل طلب'],
+  ['مزايا أول 500','أول 3 مشاريع مجانًا + رصيد الـ10 بسعر المؤسسين (اقتراح: 1,990 ﷼)']]],
  ['الحماية والثغرات',[
   ['الـ30 يوم المجانية','بحد أقصى 3 مشاريع'],
   ['أكثر من مبنى في مشروع','كل مبنى منفصل بفتح لحاله، وحل خاص للمطوّرين العقاريين'],
@@ -603,16 +607,23 @@ let n=0;$('decs').innerHTML=D.map(([g,items])=>`<tr class="section-row"><td cols
 
 /* ---------- المميزات: سحب وإفلات ---------- */
 const FEAT={f1:'التخطيط 2D',f2:'التصميم 3D',f3:'المخططات PDF',f4:'المخططات DWG وDXF',f5:'جداول كميات العظم والتشطيب والترميم وMEP',f6:'تصدير الكميات لـ Excel',f7:'المصمم الذكي (AI)',f8:'الجولة 360°',f9:'رابط الجولة للعميل',f10:'الواقع الافتراضي VR',f11:'تسعير الكميات',f12:'معايير التنفيذ',f13:'5 عروض مقاولين',f14:'الإدارة التشغيلية للمشروع'};
-const TERM={t1:'مشروع واحد للتجربة («ابدأ مخططك»)',t2:'للبناء الجديد أو الترميم والتشطيب',t3:'المخرجات PDF فقط',t4:'10 مشاريع كاملة',t5:'المشروع بـ249 قبل الضريبة',t6:'توفير 43%',t7:'صالح سنة',t8:'30 مشروع كامل',t9:'المشروع بـ200 قبل الضريبة',t10:'توفير 54%',t11:'أكثر من 100 مشروع في السنة',t12:'يستقبل طلبات العروض ويقدّم عليها',t13:'بعد 3 أشهر: «مقاول موثّق» أو عمولة'};
-const PK=[{id:'free',name:'مجاني',who:['u','الكل'],ex:'0 ﷼',inc:'0 ﷼'},{id:'pdf',name:'المخططات والكميات',who:['u','الكل'],ex:'249 ﷼',inc:'286 ﷼'},{id:'full',name:'★ المشروع الكامل «بيتي»',star:1,who:['u','الكل'],ex:'434 ﷼',inc:'499 ﷼'},{id:'c10',name:'رصيد 10 مشاريع',who:['p','الموثّقين'],ex:'2,490 ﷼',inc:'2,864 ﷼'},{id:'c30',name:'رصيد 30 مشروع',who:['p','الموثّقين'],ex:'5,990 ﷼',inc:'6,889 ﷼'},{id:'ent',name:'مؤسسات',who:['p','الموثّقين'],ex:'بالعرض',inc:'بالعرض'},{id:'con',name:'المقاول',who:['y','مقاول'],ex:'0 ﷼',inc:'0 ﷼'}];
-const DEF={free:['t1','f1','f2'],pdf:['t2','t3','f3','f5'],full:['f3','f4','f7','f8','f9','f10','f5','f6','f11','f12','f13','f14'],c10:['t4','t5','t6','t7'],c30:['t8','t9','t10','t7'],ent:['t11'],con:['t12','t13']};
-const LKEY='ezb-full-layout-v1';
+const TERM={t1:'مشروع واحد للتجربة («ابدأ مخططك»)',t2:'للبناء الجديد أو الترميم والتشطيب',t3:'المخرجات PDF فقط',t4:'10 مشاريع كاملة',t5:'المشروع بـ249 قبل الضريبة',t6:'توفير 43%',t7:'صالح سنة',t11:'أكثر من 100 مشروع في السنة',t14:'يتصفّح الطلبات مجانًا (المدينة والنوع والمساحة)',t15:'يدفع لما يفتح المخططات والكميات ويقدّم عرضه',t16:'أول 3 عروض مجانًا للمقاول الموثّق',t17:'أقصى 5 عروض لكل طلب',t19:'الطلبات من مشاريع مدفوعة بس'};
+const PK=[{id:'free',name:'مجاني',who:['u','الكل']},{id:'pdf',name:'المخططات والكميات',who:['u','الكل']},{id:'full',name:'★ المشروع الكامل «بيتي»',star:1,who:['u','الكل']},{id:'c10',name:'رصيد 10 مشاريع',who:['p','الموثّقين']},{id:'ent',name:'مؤسسات',who:['p','الموثّقين']},{id:'con',name:'المقاول · لكل عرض سعر',who:['y','مقاول']}];
+const P0={free:0,pdf:249,full:434,c10:2490,ent:'بالعرض',con:20};
+const DEF={free:['t1','f1','f2'],pdf:['t2','t3','f3','f5'],full:['f3','f4','f7','f8','f9','f10','f5','f6','f11','f12','f13','f14'],c10:['t4','t5','t6','t7'],ent:['t11'],con:['t14','t15','t16','t17','t19']};
+const LKEY='ezb-full-layout-v2';
 let st,hist=[],sel=null,DR=null,mark=null;
-const fresh=()=>({rows:JSON.parse(JSON.stringify(DEF)),custom:{}});
+const fresh=()=>({rows:JSON.parse(JSON.stringify(DEF)),custom:{},prices:{...P0}});
+const isN=v=>typeof v==='number'&&isFinite(v);
+const f2=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
+const pv=(id,k)=>{const v=st.prices[id];return isN(v)?(k==='inc'?Math.round(v*1.15):v):v};
+const ptxt=(id,k)=>{const v=pv(id,k);return isN(v)?f2(v)+' ﷼':String(v)};
+const parseP=raw=>{const o=String(raw).trim();if(!o)return null;const t=o.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.').replace(/[,،\s]|﷼|ريال|ر\.س/g,'');const n=Number(t);return t!==''&&isFinite(n)&&n>=0?Math.round(n*100)/100:o.slice(0,30)};
 const label=id=>FEAT[id]||TERM[id]||st.custom[id]||'';
 const kind=id=>id[0]==='f'?'f':id[0]==='t'?'t':'c';
 const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;if(o.custom&&typeof o.custom==='object')for(const[k,v]of Object.entries(o.custom))if(/^c[a-z0-9]+$/.test(k)&&typeof v==='string'&&v.trim())s.custom[k]=v.trim().slice(0,60);
- if(o.rows)for(const p of PK)if(Array.isArray(o.rows[p.id]))s.rows[p.id]=[...new Set(o.rows[p.id].filter(id=>typeof id==='string'&&(FEAT[id]||TERM[id]||s.custom[id])))];return s};
+ if(o.rows)for(const p of PK)if(Array.isArray(o.rows[p.id]))s.rows[p.id]=[...new Set(o.rows[p.id].filter(id=>typeof id==='string'&&(FEAT[id]||TERM[id]||s.custom[id])))];
+ if(o.prices&&typeof o.prices==='object')for(const p of PK){const v=o.prices[p.id];if(isN(v)&&v>=0)s.prices[p.id]=Math.round(v*100)/100;else if(typeof v==='string'&&v.trim())s.prices[p.id]=v.trim().slice(0,30)}return s};
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t))));
 const load=()=>{try{const q=new URLSearchParams(location.search).get('l');if(q)return clean(dec(q))}catch(e){}try{const v=localStorage.getItem(LKEY);if(v)return clean(JSON.parse(v))}catch(e){}return fresh()};
@@ -623,7 +634,11 @@ const commit=()=>{save();renderL()};
 const chip=(id,z)=>`<span class="fchip ${kind(id)}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(label(id))}">${esc(label(id))}${z!=='bank'||kind(id)==='c'?'<button type="button" class="x" aria-label="شيل">×</button>':''}</span>`;
 const renderL=()=>{sel=null;document.body.classList.remove('picking');
  $('bank').innerHTML=[...Object.keys(FEAT),...Object.keys(st.custom)].map(id=>chip(id,'bank')).join('');
- $('ptbody').innerHTML=PK.map(p=>`<tr class="${p.star?'star':''}"><td>${p.name}</td><td><span class="badge ${p.who[0]}">${p.who[1]}</span></td><td class="num">${p.ex}</td><td class="num gold">${p.inc}</td><td class="ztd"><div class="zone" data-zone="${p.id}" tabindex="0" aria-label="مميزات ${esc(p.name)}">${st.rows[p.id].map(id=>chip(id,p.id)).join('')}</div></td></tr>`).join('')};
+ $('ptbody').innerHTML=PK.map(p=>`<tr class="${p.star?'star':''}"><td>${p.name}</td><td><span class="badge ${p.who[0]}">${p.who[1]}</span></td><td class="num">${pspan(p,'ex')}</td><td class="num gold">${pspan(p,'inc')}</td><td class="ztd"><div class="zone" data-zone="${p.id}" tabindex="0" aria-label="مميزات ${esc(p.name)}">${st.rows[p.id].map(id=>chip(id,p.id)).join('')}</div></td></tr>`).join('')};
+function pspan(p,k){return `<span class="price" data-pk="${p.id}" data-k="${k}" tabindex="0" role="button" title="اضغط للتعديل" aria-label="سعر ${esc(p.name)} ${k==='ex'?'قبل':'شامل'} الضريبة: ${esc(ptxt(p.id,k))}، اضغط للتعديل">${esc(ptxt(p.id,k))}</span>`}
+const editPrice=sp=>{const id=sp.dataset.pk,k=sp.dataset.k,old=st.prices[id];const inp=document.createElement('input');inp.className='pin';inp.type='text';inp.inputMode='decimal';inp.value=pv(id,k);inp.setAttribute('aria-label',sp.getAttribute('aria-label'));sp.replaceWith(inp);inp.focus();inp.select();
+ let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const n=parseP(inp.value);if(n!==null){const nv=isN(n)&&k==='inc'?Math.round(n/1.15*100)/100:n;if(nv!==old){snap();st.prices[id]=nv;save();say('تعدّل السعر')}}}renderL();document.querySelector(`.price[data-pk="${id}"][data-k="${k}"]`)?.focus()};
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}});inp.addEventListener('blur',()=>fin(true))};
 const flash=(z,id)=>{const c=document.querySelector(`.zone[data-zone="${z}"] .fchip[data-id="${id}"]`);if(c){c.classList.remove('dup');void c.offsetWidth;c.classList.add('dup')}};
 const drop=(id,from,to,idx)=>{
  if(to==='bank'){if(from!=='bank'){snap();st.rows[from]=st.rows[from].filter(x=>x!==id);commit();say('انشالت من الباقة')}else renderL();return}
@@ -648,20 +663,21 @@ document.addEventListener('pointermove',e=>{if(!DR)return;
 const endDrag=ok=>{if(!DR)return;const d=DR;DR=null;clearMark();d.g?.remove();document.body.classList.remove('dragging');d.c.classList.remove('lift');
  if(!ok)return;if(!d.moved){pick(d.c);return}if(d.to)drop(d.id,d.from,d.to,d.idx)};
 document.addEventListener('pointerup',()=>endDrag(true));document.addEventListener('pointercancel',()=>endDrag(false));
-document.addEventListener('click',e=>{const x=e.target.closest('.fchip .x');if(x){const c=x.closest('.fchip'),z=c.closest('.zone').dataset.zone,id=c.dataset.id;snap();
+document.addEventListener('click',e=>{const pr=e.target.closest('.price');if(pr){editPrice(pr);return}const x=e.target.closest('.fchip .x');if(x){const c=x.closest('.fchip'),z=c.closest('.zone').dataset.zone,id=c.dataset.id;snap();
   if(z==='bank'){delete st.custom[id];for(const k in st.rows)st.rows[k]=st.rows[k].filter(v=>v!==id);say('انحذفت الميزة')}else{st.rows[z]=st.rows[z].filter(v=>v!==id);say('انشالت من الباقة')}commit();return}
  const z=e.target.closest('.zone');if(sel&&z&&!e.target.closest('.fchip'))drop(sel.id,sel.from,z.dataset.zone,z.dataset.zone==='bank'?0:st.rows[z.dataset.zone].length)});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&sel){renderL();return}
+ const pr=e.target.closest?.('.price');if(pr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();editPrice(pr);return}
  const c=e.target.closest?.('.fchip');if(c&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('.x')){e.preventDefault();pick(c);return}
  const z=e.target.classList?.contains('zone')?e.target:null;if(z&&sel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();drop(sel.id,sel.from,z.dataset.zone,z.dataset.zone==='bank'?0:st.rows[z.dataset.zone].length);return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&document.getElementById('tab-pricing').classList.contains('active')){e.preventDefault();$('undo').click()}});
 $('undo').addEventListener('click',()=>{if(!hist.length){say('ما فيه شي ترجع له');return}st=JSON.parse(hist.pop());commit();say('رجعت خطوة')});
-$('resetL').addEventListener('click',()=>{snap();st=fresh();commit();say('رجع الترتيب الأصلي')});
+$('resetL').addEventListener('click',()=>{snap();st=fresh();commit();say('رجع الترتيب والأسعار الأصلية')});
 const addF=()=>{const v=$('newFeat').value.trim();if(!v)return;if([...Object.values(FEAT),...Object.values(st.custom)].includes(v)){say('الميزة موجودة');return}snap();st.custom['c'+Date.now().toString(36)]=v;$('newFeat').value='';commit();say('انضافت للمميزات فوق، اسحبها للباقة')};
 $('addFeat').addEventListener('click',addF);$('newFeat').addEventListener('keydown',e=>{if(e.key==='Enter')addF()});
 const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
-$('copyL').addEventListener('click',async()=>{const t='اقتراح توزيع مميزات eazyBIM\n'+PK.map(p=>`• ${p.name.replace('★ ','')} (${p.inc} شامل الضريبة): ${st.rows[p.id].map(label).join('، ')||'—'}`).join('\n');say(await copyText(t)?'انسخ الاقتراح ✓':'ما قدرت أنسخ')});
+$('copyL').addEventListener('click',async()=>{const t='اقتراح أسعار ومميزات eazyBIM\n'+PK.map(p=>`• ${p.name.replace('★ ','')} (${ptxt(p.id,'ex')} قبل الضريبة، ${ptxt(p.id,'inc')} شامل): ${st.rows[p.id].map(label).join('، ')||'—'}`).join('\n');say(await copyText(t)?'انسخ الاقتراح ✓':'ما قدرت أنسخ')});
 $('linkL').addEventListener('click',async()=>{const u=location.href.split('?')[0].split('#')[0]+'?l='+encodeURIComponent(enc(st))+'#pricing';say(await copyText(u)?'انسخ الرابط ✓':'ما قدرت أنسخ')});
 st=load();renderL();
 show(location.hash.slice(1));
