@@ -142,6 +142,19 @@ td.num{font-weight:800;white-space:nowrap;font-size:15.5px}
 td.gold{color:var(--gold)}
 tr.star td{background:rgba(251,191,36,.06)}
 tr.star td:first-child{color:var(--gold)}
+tr.cus td{background:rgba(59,130,246,.07)}
+tr.cus td:first-child{color:#93c5fd;background:#1d2a40}
+tr.sub td{background:rgba(59,130,246,.035);padding-top:9px;padding-bottom:9px;font-size:14px}
+tr.sub td:first-child{background:#1b2638;padding-right:34px;font-size:14px;color:#cbd5e1;white-space:nowrap;box-shadow:inset -3px 0 0 rgba(59,130,246,.5)}
+tr.sub td.ztd{color:var(--text-muted);font-size:13.5px}
+tr.sub.tot td{font-weight:800;border-top:1px dashed rgba(59,130,246,.35)}
+tr.sub.tot td:first-child{color:#93c5fd}
+.sx{float:left;border:0;background:none;color:var(--text-muted);font:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0 6px}
+.sx:hover{color:var(--red)}
+.sin{font:inherit;color:var(--text,#f8fafc);background:rgba(15,23,42,.7);border:1px solid var(--border);border-radius:8px;padding:6px 10px;min-height:38px;width:100%;max-width:260px}
+.sin:focus{outline:none;border-color:var(--gold)}
+#newSvcP{max-width:9em;text-align:center}
+#addSvc{font:inherit;font-weight:800;background:var(--gold);color:#0b1120;border:0;border-radius:8px;padding:8px 18px;min-height:38px;cursor:pointer}
 .section-row td{background:linear-gradient(270deg,rgba(251,191,36,.12) 0%,rgba(251,191,36,0) 100%)!important;color:var(--gold)!important;font-weight:800;font-size:15.5px;padding:12px 20px;text-align:right;border-right:4px solid var(--gold);position:static!important}
 .audit-table td{min-width:150px;max-width:380px;text-align:right;line-height:1.7}
 .audit-table td:first-child{min-width:210px;max-width:260px;cursor:pointer}
@@ -244,7 +257,7 @@ tr.star td:first-child{color:var(--gold)}
       <tbody id="ptbody"></tbody>
     </table>
   </div>
-  <p class="muted" style="margin:-12px 0 24px">✏️ اضغط على أي سعر وعدّله، والثاني يتحسب بالضريبة 15%. الموثّقين: سجل تجاري، أو عضوية الهيئة السعودية للمهندسين، أو تصنيف مقاول. الأسعار للعموم تنعرض شاملة الضريبة. 5 عروض مقاولين لكل مشروع، والإضافي 5 طلبات بـ49 ﷼.</p>
+  <p class="muted" style="margin:-12px 0 24px">✏️ اضغط على أي سعر وعدّله، والثاني يتحسب بالضريبة 15%. «الباقة المخصصة»: تقدر تضيف خدمة أو تشيلها بـ×. الموثّقين: سجل تجاري، أو عضوية الهيئة السعودية للمهندسين، أو تصنيف مقاول. الأسعار للعموم تنعرض شاملة الضريبة. 5 عروض مقاولين لكل مشروع، والإضافي 5 طلبات بـ49 ﷼.</p>
 
   <div class="dashboard-grid even">
     <div class="glass-panel">
@@ -469,7 +482,7 @@ const TABS={home:'الرئيسية',pricing:'التسعير',market:'السوق'
 const show=t=>{if(!TABS[t])t='home';document.querySelectorAll('.tab-btn').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('.tab-content').forEach(c=>c.classList.toggle('active',c.id==='tab-'+t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)};
 document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);scrollTo({top:0,behavior:'smooth'})}));
 
-const NAV=[['pricing','التسعير','النموذج، جدول الأسعار، قاعدة المساحة، الدخل، وكيف يوصل العميل للدفع'],['market','السوق','تكلفتنا بالسنة مقابل 9 منافسين والبرامج اللي نعوّضها'],['gaps','الثغرات','35 ثغرة بمثالها وحلها ومين يسويها، مع بحث وفلترة'],['advice','رأي المستشار','وش يقوّي التسعير، ووش يقلق، وجاهزية المنصة، و7 نصايح'],['scen','سيناريو 6 أشهر','3 سيناريوهات بالأرقام، شهر بشهر، علامات، وحاسبة تعادل'],['dec','القرارات','15 قرار مطلوب من الإدارة']];
+const NAV=[['pricing','التسعير','النموذج، جدول الأسعار، قاعدة المساحة، الدخل، وكيف يوصل العميل للدفع'],['market','السوق','تكلفتنا بالسنة مقابل 9 منافسين والبرامج اللي نعوّضها'],['gaps','الثغرات','35 ثغرة بمثالها وحلها ومين يسويها، مع بحث وفلترة'],['advice','رأي المستشار','وش يقوّي التسعير، ووش يقلق، وجاهزية المنصة، و7 نصايح'],['scen','سيناريو 6 أشهر','3 سيناريوهات بالأرقام، شهر بشهر، علامات، وحاسبة تعادل'],['dec','القرارات','16 قرار مطلوب من الإدارة']];
 $('nav').innerHTML=NAV.map(([k,t,d])=>`<button type="button" class="competitor-card go" data-go="${k}"><div class="comp-header"><span class="comp-name">${t}</span><span class="comp-country">افتح ←</span></div><div class="comp-features">${d}</div></button>`).join('');
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(b.dataset.go);scrollTo({top:0,behavior:'smooth'})}});
 
@@ -589,6 +602,7 @@ const D=[
   ['عرض الأسعار للعموم','كلها شاملة الضريبة (286 و499)'],
   ['«المخططات والكميات» PDF فقط','نخليها ونراقب كم مالك يرقّي للكامل. البدائل: نرفع سعرها، أو للموثّقين بس'],
   ['باقة سنوية للمكاتب الكبيرة','بلا حد، تقريبًا 12,000 ﷼ (اقتراح)، جاهزة حول الشهر الرابع'],
+  ['الباقة المخصصة','التخطيط 2D والتصميم 3D مجانًا، وكل خدمة ثانية بسعر ثابت للمشروع (مثلًا: الواقع الافتراضي 150، عروض الأسعار 200، الإدارة التشغيلية 500 قبل الضريبة)'],
   ['رسوم عروض المقاولين','يتصفّح الطلبات مجانًا، و20 ﷼ لكل عرض يقدّمه (23 شامل الضريبة)، وأول 3 عروض مجانًا للموثّق، وأقصى 5 عروض لكل طلب'],
   ['مزايا أول 500','أول 3 مشاريع مجانًا + رصيد الـ10 بسعر المؤسسين (اقتراح: 1,990 ﷼)']]],
  ['الحماية والثغرات',[
@@ -607,13 +621,14 @@ let n=0;$('decs').innerHTML=D.map(([g,items])=>`<tr class="section-row"><td cols
 
 /* ---------- المميزات: سحب وإفلات ---------- */
 const FEAT={f1:'التخطيط 2D',f2:'التصميم 3D',f3:'المخططات PDF',f4:'المخططات DWG وDXF',f5:'جداول كميات العظم والتشطيب والترميم وMEP',f6:'تصدير الكميات لـ Excel',f7:'المصمم الذكي (AI)',f8:'الجولة 360°',f9:'رابط الجولة للعميل',f10:'الواقع الافتراضي VR',f11:'تسعير الكميات',f12:'معايير التنفيذ',f13:'5 عروض مقاولين',f14:'الإدارة التشغيلية للمشروع'};
-const TERM={t1:'مشروع واحد للتجربة («ابدأ مخططك»)',t2:'للبناء الجديد أو الترميم والتشطيب',t3:'المخرجات PDF فقط',t4:'10 مشاريع كاملة',t5:'المشروع بـ249 قبل الضريبة',t6:'توفير 43%',t7:'صالح سنة',t11:'أكثر من 100 مشروع في السنة',t14:'يتصفّح الطلبات مجانًا (المدينة والنوع والمساحة)',t15:'يدفع لما يفتح المخططات والكميات ويقدّم عرضه',t16:'أول 3 عروض مجانًا للمقاول الموثّق',t17:'أقصى 5 عروض لكل طلب',t19:'الطلبات من مشاريع مدفوعة بس'};
-const PK=[{id:'free',name:'مجاني',who:['u','الكل']},{id:'pdf',name:'المخططات والكميات',who:['u','الكل']},{id:'full',name:'★ المشروع الكامل «بيتي»',star:1,who:['u','الكل']},{id:'c10',name:'رصيد 10 مشاريع',who:['p','الموثّقين']},{id:'ent',name:'مؤسسات',who:['p','الموثّقين']},{id:'con',name:'المقاول · لكل عرض سعر',who:['y','مقاول']}];
+const TERM={t1:'مشروع واحد للتجربة («ابدأ مخططك»)',t2:'للبناء الجديد أو الترميم والتشطيب',t3:'المخرجات PDF فقط',t4:'10 مشاريع كاملة',t5:'المشروع بـ249 قبل الضريبة',t6:'توفير 43%',t7:'صالح سنة',t11:'أكثر من 100 مشروع في السنة',t14:'يتصفّح الطلبات مجانًا (المدينة والنوع والمساحة)',t15:'يدفع لما يفتح المخططات والكميات ويقدّم عرضه',t16:'أول 3 عروض مجانًا للمقاول الموثّق',t17:'أقصى 5 عروض لكل طلب',t19:'الطلبات من مشاريع مدفوعة بس',t20:'التخطيط 2D والتصميم 3D مجانًا',t21:'يختار الخدمة اللي يحتاجها بس، لكل مشروع'};
+const PK=[{id:'free',name:'مجاني',who:['u','الكل']},{id:'pdf',name:'المخططات والكميات',who:['u','الكل']},{id:'full',name:'★ المشروع الكامل «بيتي»',star:1,who:['u','الكل']},{id:'cus',name:'الباقة المخصصة · لكل خدمة سعر',svc:1,who:['u','الكل']},{id:'c10',name:'رصيد 10 مشاريع',who:['p','الموثّقين']},{id:'ent',name:'مؤسسات',who:['p','الموثّقين']},{id:'con',name:'المقاول · لكل عرض سعر',who:['y','مقاول']}];
 const P0={free:0,pdf:249,full:434,c10:2490,ent:'بالعرض',con:20};
-const DEF={free:['t1','f1','f2'],pdf:['t2','t3','f3','f5'],full:['f3','f4','f7','f8','f9','f10','f5','f6','f11','f12','f13','f14'],c10:['t4','t5','t6','t7'],ent:['t11'],con:['t14','t15','t16','t17','t19']};
+const DEF={free:['t1','f1','f2'],pdf:['t2','t3','f3','f5'],full:['f3','f4','f7','f8','f9','f10','f5','f6','f11','f12','f13','f14'],cus:['t20','t21'],c10:['t4','t5','t6','t7'],ent:['t11'],con:['t14','t15','t16','t17','t19']};
+const SV0=[['s1','المخططات PDF','',149],['s2','المخططات DWG وDXF','',99],['s3','جداول الكميات','العظم والتشطيب والترميم وMEP',149],['s4','تصدير الكميات لـ Excel','',49],['s5','المصمم الذكي (AI)','',99],['s6','الواقع الافتراضي','الجولة 360° وVR ورابط الجولة للعميل',150],['s7','تسعير الكميات','',99],['s8','معايير التنفيذ','',79],['s9','عروض الأسعار','5 عروض من مقاولين',200],['s10','الإدارة التشغيلية للمشروع','',500]];
 const LKEY='ezb-full-layout-v2';
 let st,hist=[],sel=null,DR=null,mark=null;
-const fresh=()=>({rows:JSON.parse(JSON.stringify(DEF)),custom:{},prices:{...P0}});
+const fresh=()=>{const pr={...P0};for(const[id,,,v]of SV0)pr[id]=v;return{rows:JSON.parse(JSON.stringify(DEF)),custom:{},prices:pr,svc:SV0.map(([id,name,desc])=>({id,name,desc}))}};
 const isN=v=>typeof v==='number'&&isFinite(v);
 const f2=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
 const pv=(id,k)=>{const v=st.prices[id];return isN(v)?(k==='inc'?Math.round(v*1.15):v):v};
@@ -623,7 +638,9 @@ const label=id=>FEAT[id]||TERM[id]||st.custom[id]||'';
 const kind=id=>id[0]==='f'?'f':id[0]==='t'?'t':'c';
 const clean=o=>{const s=fresh();if(!o||typeof o!=='object')return s;if(o.custom&&typeof o.custom==='object')for(const[k,v]of Object.entries(o.custom))if(/^c[a-z0-9]+$/.test(k)&&typeof v==='string'&&v.trim())s.custom[k]=v.trim().slice(0,60);
  if(o.rows)for(const p of PK)if(Array.isArray(o.rows[p.id]))s.rows[p.id]=[...new Set(o.rows[p.id].filter(id=>typeof id==='string'&&(FEAT[id]||TERM[id]||s.custom[id])))];
- if(o.prices&&typeof o.prices==='object')for(const p of PK){const v=o.prices[p.id];if(isN(v)&&v>=0)s.prices[p.id]=Math.round(v*100)/100;else if(typeof v==='string'&&v.trim())s.prices[p.id]=v.trim().slice(0,30)}return s};
+ if(Array.isArray(o.svc)){const seen=new Set();s.svc=o.svc.filter(x=>x&&typeof x==='object'&&/^s[a-z0-9]+$/.test(x.id)&&typeof x.name==='string'&&x.name.trim()&&!seen.has(x.id)&&seen.add(x.id)).slice(0,30).map(x=>({id:x.id,name:x.name.trim().slice(0,60),desc:typeof x.desc==='string'?x.desc.trim().slice(0,80):''}))}
+ const ids=[...PK.filter(p=>!p.svc).map(p=>p.id),...s.svc.map(x=>x.id)],op=o.prices&&typeof o.prices==='object'?o.prices:{},np={};
+ for(const id of ids){const v=op[id];if(isN(v)&&v>=0)np[id]=Math.round(v*100)/100;else if(typeof v==='string'&&v.trim())np[id]=v.trim().slice(0,30);else np[id]=id in s.prices?s.prices[id]:'—'}s.prices=np;return s};
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t))));
 const load=()=>{try{const q=new URLSearchParams(location.search).get('l');if(q)return clean(dec(q))}catch(e){}try{const v=localStorage.getItem(LKEY);if(v)return clean(JSON.parse(v))}catch(e){}return fresh()};
@@ -634,7 +651,13 @@ const commit=()=>{save();renderL()};
 const chip=(id,z)=>`<span class="fchip ${kind(id)}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(label(id))}">${esc(label(id))}${z!=='bank'||kind(id)==='c'?'<button type="button" class="x" aria-label="شيل">×</button>':''}</span>`;
 const renderL=()=>{sel=null;document.body.classList.remove('picking');
  $('bank').innerHTML=[...Object.keys(FEAT),...Object.keys(st.custom)].map(id=>chip(id,'bank')).join('');
- $('ptbody').innerHTML=PK.map(p=>`<tr class="${p.star?'star':''}"><td>${p.name}</td><td><span class="badge ${p.who[0]}">${p.who[1]}</span></td><td class="num">${pspan(p,'ex')}</td><td class="num gold">${pspan(p,'inc')}</td><td class="ztd"><div class="zone" data-zone="${p.id}" tabindex="0" aria-label="مميزات ${esc(p.name)}">${st.rows[p.id].map(id=>chip(id,p.id)).join('')}</div></td></tr>`).join('')};
+ $('ptbody').innerHTML=PK.map(p=>`<tr class="${p.star?'star':p.svc?'cus':''}"><td>${p.name}</td><td><span class="badge ${p.who[0]}">${p.who[1]}</span></td>${p.svc?'<td class="num" colspan="2" style="color:#93c5fd">حسب الخدمات</td>':`<td class="num">${pspan(p,'ex')}</td><td class="num gold">${pspan(p,'inc')}</td>`}<td class="ztd"><div class="zone" data-zone="${p.id}" tabindex="0" aria-label="مميزات ${esc(p.name)}">${st.rows[p.id].map(id=>chip(id,p.id)).join('')}</div></td></tr>`+(p.svc?svcRows():'')).join('')};
+const svcRows=()=>{const ex=st.svc.reduce((a,x)=>a+(isN(st.prices[x.id])?st.prices[x.id]:0),0),inc=st.svc.reduce((a,x)=>a+(isN(st.prices[x.id])?Math.round(st.prices[x.id]*1.15):0),0);
+ return st.svc.map(x=>`<tr class="sub"><td>${esc(x.name)}</td><td></td><td class="num">${pspan(x,'ex')}</td><td class="num gold">${pspan(x,'inc')}</td><td class="ztd">${esc(x.desc||'')}<button type="button" class="sx" data-sid="${x.id}" aria-label="شيل ${esc(x.name)}" title="شيل الخدمة">×</button></td></tr>`).join('')
+ +`<tr class="sub tot"><td>لو أخذ الخدمات كلها</td><td></td><td class="num">${f2(ex)} ﷼</td><td class="num gold">${f2(inc)} ﷼</td><td class="ztd">«بيتي»: ${esc(ptxt('full','ex'))} قبل الضريبة</td></tr>`
+ +`<tr class="sub"><td><input class="sin" id="newSvc" maxlength="60" placeholder="➕ خدمة جديدة" aria-label="اسم الخدمة الجديدة"></td><td></td><td class="num"><input class="sin" id="newSvcP" inputmode="decimal" placeholder="قبل الضريبة" aria-label="سعر الخدمة قبل الضريبة"></td><td></td><td class="ztd"><button type="button" id="addSvc">إضافة خدمة</button></td></tr>`};
+const addS=()=>{const n=$('newSvc'),pp=$('newSvcP'),v=n.value.trim();if(!v){n.focus();say('اكتب اسم الخدمة');return}if(st.svc.some(x=>x.name===v)){say('الخدمة موجودة');return}const pr=parseP(pp.value);if(pr===null){pp.focus();say('اكتب سعرها');return}
+ snap();const id='s'+Date.now().toString(36);st.svc.push({id,name:v,desc:''});st.prices[id]=pr;commit();say('انضافت الخدمة')};
 function pspan(p,k){return `<span class="price" data-pk="${p.id}" data-k="${k}" tabindex="0" role="button" title="اضغط للتعديل" aria-label="سعر ${esc(p.name)} ${k==='ex'?'قبل':'شامل'} الضريبة: ${esc(ptxt(p.id,k))}، اضغط للتعديل">${esc(ptxt(p.id,k))}</span>`}
 const editPrice=sp=>{const id=sp.dataset.pk,k=sp.dataset.k,old=st.prices[id];const inp=document.createElement('input');inp.className='pin';inp.type='text';inp.inputMode='decimal';inp.value=pv(id,k);inp.setAttribute('aria-label',sp.getAttribute('aria-label'));sp.replaceWith(inp);inp.focus();inp.select();
  let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const n=parseP(inp.value);if(n!==null){const nv=isN(n)&&k==='inc'?Math.round(n/1.15*100)/100:n;if(nv!==old){snap();st.prices[id]=nv;save();say('تعدّل السعر')}}}renderL();document.querySelector(`.price[data-pk="${id}"][data-k="${k}"]`)?.focus()};
@@ -663,21 +686,25 @@ document.addEventListener('pointermove',e=>{if(!DR)return;
 const endDrag=ok=>{if(!DR)return;const d=DR;DR=null;clearMark();d.g?.remove();document.body.classList.remove('dragging');d.c.classList.remove('lift');
  if(!ok)return;if(!d.moved){pick(d.c);return}if(d.to)drop(d.id,d.from,d.to,d.idx)};
 document.addEventListener('pointerup',()=>endDrag(true));document.addEventListener('pointercancel',()=>endDrag(false));
-document.addEventListener('click',e=>{const pr=e.target.closest('.price');if(pr){editPrice(pr);return}const x=e.target.closest('.fchip .x');if(x){const c=x.closest('.fchip'),z=c.closest('.zone').dataset.zone,id=c.dataset.id;snap();
+document.addEventListener('click',e=>{const pr=e.target.closest('.price');if(pr){editPrice(pr);return}
+ const sx=e.target.closest('.sx');if(sx){const sid=sx.dataset.sid;snap();st.svc=st.svc.filter(x=>x.id!==sid);delete st.prices[sid];commit();say('انشالت الخدمة');return}
+ if(e.target.closest('#addSvc')){addS();return}
+const x=e.target.closest('.fchip .x');if(x){const c=x.closest('.fchip'),z=c.closest('.zone').dataset.zone,id=c.dataset.id;snap();
   if(z==='bank'){delete st.custom[id];for(const k in st.rows)st.rows[k]=st.rows[k].filter(v=>v!==id);say('انحذفت الميزة')}else{st.rows[z]=st.rows[z].filter(v=>v!==id);say('انشالت من الباقة')}commit();return}
  const z=e.target.closest('.zone');if(sel&&z&&!e.target.closest('.fchip'))drop(sel.id,sel.from,z.dataset.zone,z.dataset.zone==='bank'?0:st.rows[z.dataset.zone].length)});
 document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&(e.target.id==='newSvc'||e.target.id==='newSvcP')){e.preventDefault();addS();return}
  if(e.key==='Escape'&&sel){renderL();return}
  const pr=e.target.closest?.('.price');if(pr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();editPrice(pr);return}
  const c=e.target.closest?.('.fchip');if(c&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('.x')){e.preventDefault();pick(c);return}
  const z=e.target.classList?.contains('zone')?e.target:null;if(z&&sel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();drop(sel.id,sel.from,z.dataset.zone,z.dataset.zone==='bank'?0:st.rows[z.dataset.zone].length);return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&document.getElementById('tab-pricing').classList.contains('active')){e.preventDefault();$('undo').click()}});
 $('undo').addEventListener('click',()=>{if(!hist.length){say('ما فيه شي ترجع له');return}st=JSON.parse(hist.pop());commit();say('رجعت خطوة')});
-$('resetL').addEventListener('click',()=>{snap();st=fresh();commit();say('رجع الترتيب والأسعار الأصلية')});
+$('resetL').addEventListener('click',()=>{snap();st=fresh();commit();say('رجع الترتيب والأسعار والخدمات الأصلية')});
 const addF=()=>{const v=$('newFeat').value.trim();if(!v)return;if([...Object.values(FEAT),...Object.values(st.custom)].includes(v)){say('الميزة موجودة');return}snap();st.custom['c'+Date.now().toString(36)]=v;$('newFeat').value='';commit();say('انضافت للمميزات فوق، اسحبها للباقة')};
 $('addFeat').addEventListener('click',addF);$('newFeat').addEventListener('keydown',e=>{if(e.key==='Enter')addF()});
 const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
-$('copyL').addEventListener('click',async()=>{const t='اقتراح أسعار ومميزات eazyBIM\n'+PK.map(p=>`• ${p.name.replace('★ ','')} (${ptxt(p.id,'ex')} قبل الضريبة، ${ptxt(p.id,'inc')} شامل): ${st.rows[p.id].map(label).join('، ')||'—'}`).join('\n');say(await copyText(t)?'انسخ الاقتراح ✓':'ما قدرت أنسخ')});
+$('copyL').addEventListener('click',async()=>{const t='اقتراح أسعار ومميزات eazyBIM\n'+PK.map(p=>p.svc?`• ${p.name} (حسب الخدمات): ${st.rows[p.id].map(label).join('، ')||'—'}\n`+st.svc.map(x=>`   - ${x.name}: ${ptxt(x.id,'ex')} قبل الضريبة، ${ptxt(x.id,'inc')} شامل`).join('\n'):`• ${p.name.replace('★ ','')} (${ptxt(p.id,'ex')} قبل الضريبة، ${ptxt(p.id,'inc')} شامل): ${st.rows[p.id].map(label).join('، ')||'—'}`).join('\n');say(await copyText(t)?'انسخ الاقتراح ✓':'ما قدرت أنسخ')});
 $('linkL').addEventListener('click',async()=>{const u=location.href.split('?')[0].split('#')[0]+'?l='+encodeURIComponent(enc(st))+'#pricing';say(await copyText(u)?'انسخ الرابط ✓':'ما قدرت أنسخ')});
 st=load();renderL();
 show(location.hash.slice(1));
